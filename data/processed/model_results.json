@@ -1,0 +1,463 @@
+{
+  "splits": {
+    "train_range": [
+      "2024-05-01T03:00:00+00:00",
+      "2024-05-18T23:55:00+00:00"
+    ],
+    "val_range": [
+      "2024-05-19T00:00:00+00:00",
+      "2024-05-22T23:55:00+00:00"
+    ],
+    "test_range": [
+      "2024-05-23T00:00:00+00:00",
+      "2024-05-27T23:50:00+00:00"
+    ],
+    "train_rows": 5148,
+    "val_rows": 1152,
+    "test_rows": 1439,
+    "train_val_cv_rows": 6300
+  },
+  "feature_counts": {
+    "full_selected": 30,
+    "telemetry_selected": 23
+  },
+  "tuned_hyperparameters": {
+    "Ridge_Baseline": {
+      "alpha_selected": 0.01610262027560939
+    },
+    "LightGBM": {
+      "num_leaves": 15,
+      "max_depth": -1,
+      "learning_rate": 0.02,
+      "colsample_bytree": 0.25,
+      "reg_lambda": 5.0,
+      "n_estimators": 695,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "reg_alpha": 0.1,
+      "val_rmse": 0.20746
+    },
+    "LightGBM_TelemetryOnly": {
+      "num_leaves": 15,
+      "max_depth": -1,
+      "learning_rate": 0.02,
+      "colsample_bytree": 0.25,
+      "reg_lambda": 5.0,
+      "n_estimators": 695,
+      "note": "Identical tuned params on telemetry_selected"
+    },
+    "XGBoost": {
+      "max_depth": 3,
+      "colsample_bytree": 0.3,
+      "reg_lambda": 1.0,
+      "n_estimators": 825,
+      "learning_rate": 0.02,
+      "subsample": 0.8,
+      "min_child_weight": 5,
+      "val_rmse": 0.18504
+    },
+    "MLP_Neural": {
+      "hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "alpha": 0.1,
+      "early_stopping": true,
+      "val_rmse": 0.17525
+    }
+  },
+  "best_model_by_val_rmse": "MLP_Neural",
+  "validation_metrics_t_plus_1": {
+    "Persistence_Naive": {
+      "mae_W": 0.56503,
+      "rmse_W": 1.42751,
+      "r2": 0.57776,
+      "bias_W": -0.00076
+    },
+    "Persistence_Orbital": {
+      "mae_W": 0.12776,
+      "rmse_W": 0.25541,
+      "r2": 0.98648,
+      "bias_W": -0.00166
+    },
+    "Ridge_Baseline": {
+      "mae_W": 0.38671,
+      "rmse_W": 0.50469,
+      "r2": 0.94722,
+      "bias_W": -0.00761
+    },
+    "LightGBM": {
+      "mae_W": 0.11176,
+      "rmse_W": 0.20746,
+      "r2": 0.99108,
+      "bias_W": -0.00569
+    },
+    "LightGBM_TelemetryOnly": {
+      "mae_W": 0.10914,
+      "rmse_W": 0.20539,
+      "r2": 0.99126,
+      "bias_W": -0.00656
+    },
+    "XGBoost": {
+      "mae_W": 0.10259,
+      "rmse_W": 0.18504,
+      "r2": 0.99291,
+      "bias_W": -0.00683
+    },
+    "MLP_Neural": {
+      "mae_W": 0.11317,
+      "rmse_W": 0.17525,
+      "r2": 0.99364,
+      "bias_W": -0.01661
+    }
+  },
+  "test_metrics_t_plus_1": {
+    "Persistence_Naive": {
+      "mae_W": 0.56819,
+      "rmse_W": 1.40921,
+      "r2": 0.58671,
+      "bias_W": 0.00061
+    },
+    "Persistence_Orbital": {
+      "mae_W": 0.1325,
+      "rmse_W": 0.26078,
+      "r2": 0.98585,
+      "bias_W": 0.00023
+    },
+    "Ridge_Baseline": {
+      "mae_W": 0.3605,
+      "rmse_W": 0.47629,
+      "r2": 0.95279,
+      "bias_W": 8e-05
+    },
+    "LightGBM": {
+      "mae_W": 0.12733,
+      "rmse_W": 0.25706,
+      "r2": 0.98625,
+      "bias_W": -0.00386
+    },
+    "LightGBM_TelemetryOnly": {
+      "mae_W": 0.12216,
+      "rmse_W": 0.24791,
+      "r2": 0.98721,
+      "bias_W": -0.00542
+    },
+    "XGBoost": {
+      "mae_W": 0.11342,
+      "rmse_W": 0.22371,
+      "r2": 0.98958,
+      "bias_W": -0.01012
+    },
+    "MLP_Neural": {
+      "mae_W": 0.11813,
+      "rmse_W": 0.18436,
+      "r2": 0.99293,
+      "bias_W": -0.00662
+    }
+  },
+  "timeseriessplit_5fold_cv": {
+    "Persistence_Naive": {
+      "fold_rmse": [
+        1.41515,
+        1.40503,
+        1.41522,
+        1.42091,
+        1.41918
+      ],
+      "fold_mae": [
+        0.56413,
+        0.55377,
+        0.56101,
+        0.56418,
+        0.56175
+      ],
+      "cv_rmse_mean": 1.4151,
+      "cv_rmse_std": 0.00616,
+      "cv_mae_mean": 0.56097,
+      "cv_mae_std": 0.00426
+    },
+    "Persistence_Orbital": {
+      "fold_rmse": [
+        0.23889,
+        0.25259,
+        0.23236,
+        0.23473,
+        0.25902
+      ],
+      "fold_mae": [
+        0.11912,
+        0.12417,
+        0.11529,
+        0.11759,
+        0.1294
+      ],
+      "cv_rmse_mean": 0.24352,
+      "cv_rmse_std": 0.01168,
+      "cv_mae_mean": 0.12111,
+      "cv_mae_std": 0.00566
+    },
+    "Ridge_Baseline": {
+      "fold_rmse": [
+        0.48295,
+        0.47197,
+        0.4824,
+        0.47262,
+        0.50911
+      ],
+      "fold_mae": [
+        0.36298,
+        0.35719,
+        0.37054,
+        0.35743,
+        0.39171
+      ],
+      "cv_rmse_mean": 0.48381,
+      "cv_rmse_std": 0.01507,
+      "cv_mae_mean": 0.36797,
+      "cv_mae_std": 0.01434
+    },
+    "LightGBM": {
+      "fold_rmse": [
+        0.2915,
+        0.26416,
+        0.24125,
+        0.18312,
+        0.20549
+      ],
+      "fold_mae": [
+        0.15335,
+        0.13963,
+        0.12932,
+        0.11248,
+        0.1154
+      ],
+      "cv_rmse_mean": 0.2371,
+      "cv_rmse_std": 0.04365,
+      "cv_mae_mean": 0.13004,
+      "cv_mae_std": 0.01702
+    },
+    "LightGBM_TelemetryOnly": {
+      "fold_rmse": [
+        0.2897,
+        0.23333,
+        0.22381,
+        0.17451,
+        0.20691
+      ],
+      "fold_mae": [
+        0.14624,
+        0.12548,
+        0.12224,
+        0.10896,
+        0.11192
+      ],
+      "cv_rmse_mean": 0.22565,
+      "cv_rmse_std": 0.04222,
+      "cv_mae_mean": 0.12297,
+      "cv_mae_std": 0.01472
+    },
+    "XGBoost": {
+      "fold_rmse": [
+        0.29471,
+        0.21402,
+        0.20633,
+        0.19178,
+        0.19082
+      ],
+      "fold_mae": [
+        0.15349,
+        0.11872,
+        0.12164,
+        0.10576,
+        0.10414
+      ],
+      "cv_rmse_mean": 0.21953,
+      "cv_rmse_std": 0.04316,
+      "cv_mae_mean": 0.12075,
+      "cv_mae_std": 0.01986
+    },
+    "MLP_Neural": {
+      "fold_rmse": [
+        0.36466,
+        0.7157,
+        0.20437,
+        0.18975,
+        0.17415
+      ],
+      "fold_mae": [
+        0.24513,
+        0.37448,
+        0.13686,
+        0.1228,
+        0.10882
+      ],
+      "cv_rmse_mean": 0.32973,
+      "cv_rmse_std": 0.22897,
+      "cv_mae_mean": 0.19762,
+      "cv_mae_std": 0.1126
+    }
+  },
+  "operational_profiling": {
+    "Persistence_Naive": {
+      "train_wall_time_ms": 0.0,
+      "inference_latency_us_per_sample": 0.039,
+      "single_sample_latency_us": 0.039,
+      "model_size_kb": 0.04
+    },
+    "Persistence_Orbital": {
+      "train_wall_time_ms": 0.0,
+      "inference_latency_us_per_sample": 0.011,
+      "single_sample_latency_us": 0.011,
+      "model_size_kb": 0.04
+    },
+    "Ridge_Baseline": {
+      "train_wall_time_ms": 41.83,
+      "inference_latency_us_per_sample": 0.614,
+      "single_sample_latency_us": 655.15,
+      "model_size_kb": 3.14
+    },
+    "LightGBM": {
+      "train_wall_time_ms": 299.02,
+      "inference_latency_us_per_sample": 4.702,
+      "single_sample_latency_us": 1647.03,
+      "model_size_kb": 988.74
+    },
+    "LightGBM_TelemetryOnly": {
+      "train_wall_time_ms": 296.39,
+      "inference_latency_us_per_sample": 4.889,
+      "single_sample_latency_us": 1547.54,
+      "model_size_kb": 991.6
+    },
+    "XGBoost": {
+      "train_wall_time_ms": 337.09,
+      "inference_latency_us_per_sample": 2.069,
+      "single_sample_latency_us": 1290.3,
+      "model_size_kb": 921.61
+    },
+    "MLP_Neural": {
+      "train_wall_time_ms": 982.06,
+      "inference_latency_us_per_sample": 0.938,
+      "single_sample_latency_us": 673.89,
+      "model_size_kb": 107.89
+    }
+  },
+  "multi_horizon_test_skill": {
+    "t_plus_1_5min": {
+      "n_test": 1439,
+      "Persistence_Naive": {
+        "mae_W": 0.56819,
+        "rmse_W": 1.40921,
+        "r2": 0.58671,
+        "bias_W": 0.00061
+      },
+      "Persistence_Orbital": {
+        "mae_W": 0.1325,
+        "rmse_W": 0.26078,
+        "r2": 0.98585,
+        "bias_W": 0.00023
+      },
+      "Ridge_Baseline": {
+        "mae_W": 0.3605,
+        "rmse_W": 0.47629,
+        "r2": 0.95279,
+        "bias_W": 8e-05
+      },
+      "LightGBM": {
+        "mae_W": 0.12733,
+        "rmse_W": 0.25706,
+        "r2": 0.98625,
+        "bias_W": -0.00386
+      },
+      "XGBoost": {
+        "mae_W": 0.11342,
+        "rmse_W": 0.22371,
+        "r2": 0.98958,
+        "bias_W": -0.01012
+      },
+      "MLP_Neural": {
+        "mae_W": 0.11813,
+        "rmse_W": 0.18436,
+        "r2": 0.99293,
+        "bias_W": -0.00662
+      }
+    },
+    "t_plus_3_15min": {
+      "n_test": 1437,
+      "Persistence_Naive": {
+        "mae_W": 1.52463,
+        "rmse_W": 2.51362,
+        "r2": -0.31507,
+        "bias_W": 0.00685
+      },
+      "Persistence_Orbital": {
+        "mae_W": 0.13259,
+        "rmse_W": 0.26094,
+        "r2": 0.98583,
+        "bias_W": 0.00033
+      },
+      "Ridge_Baseline": {
+        "mae_W": 0.16215,
+        "rmse_W": 0.2485,
+        "r2": 0.98715,
+        "bias_W": -0.0004
+      },
+      "LightGBM": {
+        "mae_W": 0.11486,
+        "rmse_W": 0.18229,
+        "r2": 0.99308,
+        "bias_W": -0.00103
+      },
+      "XGBoost": {
+        "mae_W": 0.09977,
+        "rmse_W": 0.1718,
+        "r2": 0.99386,
+        "bias_W": 0.00108
+      },
+      "MLP_Neural": {
+        "mae_W": 0.12067,
+        "rmse_W": 0.18748,
+        "r2": 0.99268,
+        "bias_W": -0.01004
+      }
+    },
+    "t_plus_18_90min": {
+      "n_test": 1422,
+      "Persistence_Naive": {
+        "mae_W": 0.13297,
+        "rmse_W": 0.2614,
+        "r2": 0.98578,
+        "bias_W": -7e-05
+      },
+      "Persistence_Orbital": {
+        "mae_W": 0.13297,
+        "rmse_W": 0.2614,
+        "r2": 0.98578,
+        "bias_W": -7e-05
+      },
+      "Ridge_Baseline": {
+        "mae_W": 0.1465,
+        "rmse_W": 0.22748,
+        "r2": 0.98923,
+        "bias_W": 0.0005
+      },
+      "LightGBM": {
+        "mae_W": 0.09915,
+        "rmse_W": 0.1701,
+        "r2": 0.99398,
+        "bias_W": 0.00477
+      },
+      "XGBoost": {
+        "mae_W": 0.0931,
+        "rmse_W": 0.16235,
+        "r2": 0.99451,
+        "bias_W": 0.00051
+      },
+      "MLP_Neural": {
+        "mae_W": 0.1251,
+        "rmse_W": 0.19309,
+        "r2": 0.99224,
+        "bias_W": -0.00895
+      }
+    }
+  }
+}

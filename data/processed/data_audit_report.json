@@ -1,0 +1,524 @@
+{
+  "telemetry_1min_audit": {
+    "raw_shape": [
+      38876,
+      12
+    ],
+    "raw_columns": [
+      "timestamp",
+      "v_in_0",
+      "c_in_0",
+      "v_in_1",
+      "c_in_1",
+      "Panel1_Voltage_V",
+      "Panel1_Current_A",
+      "Panel1_Power_W",
+      "Panel2_Voltage_V",
+      "Panel2_Current_A",
+      "Panel2_Power_W",
+      "Total_Solar_Power_W"
+    ],
+    "clean_1min_shape": [
+      38876,
+      7
+    ],
+    "dropped_redundant_columns": [
+      "v_in_0",
+      "c_in_0",
+      "v_in_1",
+      "c_in_1"
+    ],
+    "null_or_malformed_timestamps": 0,
+    "duplicate_timestamps": 0,
+    "duplicate_rows": 0,
+    "start_utc": "2024-05-01T00:00:00+00:00",
+    "end_utc": "2024-05-27T23:55:00+00:00",
+    "sampling_interval_median_s": 60.0,
+    "sampling_interval_min_s": 60.0,
+    "sampling_interval_max_s": 60.0,
+    "missing_values_total": 0,
+    "negative_values_total": 0,
+    "scaling_checks_mv_ma_to_v_a": {
+      "v_in_0_vs_Panel1_Voltage_V": {
+        "nonzero_count": 38876,
+        "zero_count": 0,
+        "zero_raw_max_abs": 0.0,
+        "mean_ratio": 1000.0000000086652,
+        "max_abs_diff_1000x": 5.000000058430487e-07
+      },
+      "c_in_0_vs_Panel1_Current_A": {
+        "nonzero_count": 19443,
+        "zero_count": 19433,
+        "zero_raw_max_abs": 0.0,
+        "mean_ratio": 999.9999999993813,
+        "max_abs_diff_1000x": 5.000000555810402e-07
+      },
+      "v_in_1_vs_Panel2_Voltage_V": {
+        "nonzero_count": 38876,
+        "zero_count": 0,
+        "zero_raw_max_abs": 0.0,
+        "mean_ratio": 999.9999999619213,
+        "max_abs_diff_1000x": 5.000000058430487e-07
+      },
+      "c_in_1_vs_Panel2_Current_A": {
+        "nonzero_count": 19443,
+        "zero_count": 19433,
+        "zero_raw_max_abs": 0.0,
+        "mean_ratio": 999.9999999810469,
+        "max_abs_diff_1000x": 5.000000555810402e-07
+      }
+    },
+    "power_identity_checks": {
+      "p1_eq_v1_i1_max_err_W": 4.6887489446589825e-09,
+      "p1_eq_v1_i1_mean_err_W": 1.0043829966370572e-09,
+      "p2_eq_v2_i2_max_err_W": 4.635815731290904e-09,
+      "p2_eq_v2_i2_mean_err_W": 1.0223420443430508e-09,
+      "ptot_eq_p1_p2_max_err_W": 1.0000009709187907e-09,
+      "ptot_eq_p1_p2_mean_err_W": 1.2748231781640792e-10
+    },
+    "eclipse_distribution": {
+      "eclipse_zero_power_rows": 19433,
+      "eclipse_fraction": 0.4998713859450561,
+      "sunlit_rows": 19443,
+      "sunlit_min_W": 3.25886264,
+      "sunlit_median_W": 4.427964433,
+      "sunlit_mean_W": 4.4285348022316,
+      "sunlit_max_W": 5.700146146
+    }
+  },
+  "spaceweather_5min_audit": {
+    "sheet_name": "goess_part_flux_P5M",
+    "raw_shape": [
+      8641,
+      25
+    ],
+    "raw_time_column": "time (yyyy-MM-dd'T'HH:mm:ss'Z')",
+    "null_timestamp_rows_dropped": 868,
+    "null_timestamp_row_range": [
+      7773,
+      8640
+    ],
+    "malformed_non_null_timestamps": 0,
+    "valid_timestamped_rows": 7773,
+    "duplicate_timestamps": 0,
+    "duplicate_rows": 0,
+    "start_utc": "2024-05-01T00:00:00+00:00",
+    "end_utc": "2024-05-27T23:55:00+00:00",
+    "sampling_interval_median_s": 300.0,
+    "sampling_interval_max_s": 900.0,
+    "dropped_high_missingness_columns": {
+      "E_8": "100.00% missing after sentinel removal (>60% threshold)",
+      "E4_0": "100.00% missing after sentinel removal (>60% threshold)"
+    },
+    "column_units": {
+      "P1": {
+        "raw_name": "P1 (Protons/cm^2 - s^-1 - sr)",
+        "unit": "Protons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "P5": {
+        "raw_name": "P5 (Protons/cm^2 - s^-1 - sr)",
+        "unit": "Protons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "P10": {
+        "raw_name": "P10 (Protons/cm^2 - s^-1 - sr)",
+        "unit": "Protons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "P30": {
+        "raw_name": "P30 (Protons/cm^2 - s^-1 - sr)",
+        "unit": "Protons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "P50": {
+        "raw_name": "P50 (Protons/cm^2 - s^-1 - sr)",
+        "unit": "Protons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "P100": {
+        "raw_name": "P100 (Protons/cm^2 - s^-1 - sr)",
+        "unit": "Protons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "E_8": {
+        "raw_name": "E_8 (Electrons/cm^2 - s^-1 - sr)",
+        "unit": "Electrons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "E2_0": {
+        "raw_name": "E2_0 (Electrons/cm^2 - s^-1 - sr)",
+        "unit": "Electrons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "E4_0": {
+        "raw_name": "E4_0 (Electrons/cm^2 - s^-1 - sr)",
+        "unit": "Electrons/(cm^2*s*sr)",
+        "domain": "positive_flux"
+      },
+      "Proton_density": {
+        "raw_name": "Proton density (particles/cm\u00b3)",
+        "unit": "particles/cm^3",
+        "domain": "positive_plasma"
+      },
+      "Proton_Temp": {
+        "raw_name": "Proton Temp (Kelvin)",
+        "unit": "K",
+        "domain": "positive_plasma"
+      },
+      "SW_density": {
+        "raw_name": "SW_density (p/cc)",
+        "unit": "p/cc",
+        "domain": "positive_plasma"
+      },
+      "SW_speed": {
+        "raw_name": "SW_speed (km/s)",
+        "unit": "km/s",
+        "domain": "positive_plasma"
+      },
+      "SW_temperature": {
+        "raw_name": "SW_temperature (K)",
+        "unit": "K",
+        "domain": "positive_plasma"
+      },
+      "AE": {
+        "raw_name": "AE",
+        "unit": "nT",
+        "domain": "positive_index"
+      },
+      "AL": {
+        "raw_name": "AL",
+        "unit": "nT",
+        "domain": "signed_index"
+      },
+      "AU": {
+        "raw_name": "AU",
+        "unit": "nT",
+        "domain": "signed_index"
+      },
+      "SYM_D": {
+        "raw_name": "SYM_D",
+        "unit": "nT",
+        "domain": "signed_index"
+      },
+      "SYM_H": {
+        "raw_name": "SYM_H",
+        "unit": "nT",
+        "domain": "signed_index"
+      },
+      "ASY_D": {
+        "raw_name": "ASY_D",
+        "unit": "nT",
+        "domain": "positive_index"
+      },
+      "ASY_H": {
+        "raw_name": "ASY_H",
+        "unit": "nT",
+        "domain": "positive_index"
+      },
+      "BGSEc_1": {
+        "raw_name": "BGSEc._1 (nT)",
+        "unit": "nT",
+        "domain": "signed_imf"
+      },
+      "BGSEc_2": {
+        "raw_name": "BGSEc._2 (nT)",
+        "unit": "nT",
+        "domain": "signed_imf"
+      },
+      "BGSEc_3": {
+        "raw_name": "BGSEc._3 (nT)",
+        "unit": "nT",
+        "domain": "signed_imf"
+      }
+    },
+    "sentinel_audit_per_column": {
+      "P1": {
+        "raw_min": -100000.0,
+        "raw_max": 78895.28125,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 4,
+        "clean_min": 0.15124274790287,
+        "clean_max": 78895.28125,
+        "missing_pct_valid_rows": 0.0515,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "P5": {
+        "raw_min": -100000.0,
+        "raw_max": 4001.13452148437,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 4,
+        "clean_min": 0.136337995529174,
+        "clean_max": 4001.13452148437,
+        "missing_pct_valid_rows": 0.0515,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "P10": {
+        "raw_min": -100000.0,
+        "raw_max": 388.910583496093,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 4,
+        "clean_min": 0.131501406431198,
+        "clean_max": 388.910583496093,
+        "missing_pct_valid_rows": 0.0515,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "P30": {
+        "raw_min": -100000.0,
+        "raw_max": 32.9022521972656,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 4,
+        "clean_min": 0.117211453616619,
+        "clean_max": 32.9022521972656,
+        "missing_pct_valid_rows": 0.0515,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "P50": {
+        "raw_min": -100000.0,
+        "raw_max": 17.4882507324218,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 4,
+        "clean_min": 0.11600387096405,
+        "clean_max": 17.4882507324218,
+        "missing_pct_valid_rows": 0.0515,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "P100": {
+        "raw_min": -100000.0,
+        "raw_max": 5.54425144195556,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 4,
+        "clean_min": 0.114003181457519,
+        "clean_max": 5.54425144195556,
+        "missing_pct_valid_rows": 0.0515,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "E_8": {
+        "raw_min": -100000.0,
+        "raw_max": -100000.0,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 7773,
+        "clean_min": null,
+        "clean_max": null,
+        "missing_pct_valid_rows": 100.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "E2_0": {
+        "raw_min": -100000.0,
+        "raw_max": 2714.29052734375,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 2,
+        "clean_min": 4.0,
+        "clean_max": 2714.29052734375,
+        "missing_pct_valid_rows": 0.0257,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "E4_0": {
+        "raw_min": -100000.0,
+        "raw_max": -100000.0,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 7773,
+        "clean_min": null,
+        "clean_max": null,
+        "missing_pct_valid_rows": 100.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "Proton_density": {
+        "raw_min": -999.9,
+        "raw_max": 50.35,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 292,
+        "clean_min": 0.16,
+        "clean_max": 50.35,
+        "missing_pct_valid_rows": 3.7566,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "Proton_Temp": {
+        "raw_min": -1000.0,
+        "raw_max": 864430.0,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 292,
+        "clean_min": 5533.0,
+        "clean_max": 864430.0,
+        "missing_pct_valid_rows": 3.7566,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "SW_density": {
+        "raw_min": 0.1,
+        "raw_max": 49.7,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": 0.1,
+        "clean_max": 49.7,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "SW_speed": {
+        "raw_min": 306.35,
+        "raw_max": 996.5,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": 306.35,
+        "clean_max": 996.5,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "SW_temperature": {
+        "raw_min": 10000.0,
+        "raw_max": 500000.0,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": 10000.0,
+        "clean_max": 500000.0,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "AE": {
+        "raw_min": 18.4,
+        "raw_max": 3540.2,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": 18.4,
+        "clean_max": 3540.2,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "AL": {
+        "raw_min": -3337.6,
+        "raw_max": 108.4,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -3337.6,
+        "clean_max": 108.4,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      },
+      "AU": {
+        "raw_min": -162.8,
+        "raw_max": 1801.8,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -162.8,
+        "clean_max": 1801.8,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      },
+      "SYM_D": {
+        "raw_min": -84.4,
+        "raw_max": 41.2,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -84.4,
+        "clean_max": 41.2,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      },
+      "SYM_H": {
+        "raw_min": -497.0,
+        "raw_max": 79.4,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -497.0,
+        "clean_max": 79.4,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      },
+      "ASY_D": {
+        "raw_min": 4.0,
+        "raw_max": 542.6,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": 4.0,
+        "clean_max": 542.6,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "ASY_H": {
+        "raw_min": 1.2,
+        "raw_max": 811.8,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": 1.2,
+        "clean_max": 811.8,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value < 0 (GOES -100000 / OMNI -999.9 / -1000.0 fill)"
+      },
+      "BGSEc_1": {
+        "raw_min": -27.7028947368421,
+        "raw_max": 12.2911578947368,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -27.7028947368421,
+        "clean_max": 12.2911578947368,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      },
+      "BGSEc_2": {
+        "raw_min": -69.6784444444444,
+        "raw_max": 68.2721052631579,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -69.6784444444444,
+        "clean_max": 68.2721052631579,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      },
+      "BGSEc_3": {
+        "raw_min": -53.3522777777777,
+        "raw_max": 35.7073157894736,
+        "raw_nan_count": 0,
+        "sentinels_replaced": 0,
+        "clean_min": -53.3522777777777,
+        "clean_max": 35.7073157894736,
+        "missing_pct_valid_rows": 0.0,
+        "rule": "value <= -9999 or >= 99999 (preserve real storm negatives)"
+      }
+    }
+  },
+  "causal_integration_audit": {
+    "overlap_start_utc": "2024-05-01T00:00:00+00:00",
+    "overlap_end_utc": "2024-05-27T23:55:00+00:00",
+    "aligned_shape": [
+      7776,
+      37
+    ],
+    "regular_5min_grid_rows": 7776,
+    "missing_sw_grid_timestamps": [
+      "2024-05-01T08:30:00+00:00",
+      "2024-05-01T08:35:00+00:00",
+      "2024-05-01T09:00:00+00:00"
+    ],
+    "telemetry_missing_after_resample": 0,
+    "spaceweather_missing_counts_on_grid": {
+      "P1": 7,
+      "P5": 7,
+      "P10": 7,
+      "P30": 7,
+      "P50": 7,
+      "P100": 7,
+      "E2_0": 5,
+      "Proton_density": 295,
+      "Proton_Temp": 295,
+      "SW_density": 3,
+      "SW_speed": 3,
+      "SW_temperature": 3,
+      "AE": 3,
+      "AL": 3,
+      "AU": 3,
+      "SYM_D": 3,
+      "SYM_H": 3,
+      "ASY_D": 3,
+      "ASY_H": 3,
+      "BGSEc_1": 3,
+      "BGSEc_2": 3,
+      "BGSEc_3": 3
+    },
+    "missingness_flag_counts": {
+      "sw_grid_gap_is_missing": 3,
+      "goes_proton_is_missing": 7,
+      "goes_e2_is_missing": 5,
+      "omni_plasma_is_missing": 295
+    },
+    "imputation_policy": "Preserved sentinel->NaN in aligned_5min.csv with explicit *_is_missing flags; zero global imputation leakage."
+  }
+}
