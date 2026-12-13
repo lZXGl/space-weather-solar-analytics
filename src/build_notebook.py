@@ -74,6 +74,7 @@ Let us first verify the project workspace, processed datasets, and JSON audit re
         new_code_cell(
             """import json
 import pickle
+import subprocess
 import warnings
 from pathlib import Path
 
@@ -87,9 +88,16 @@ pd.set_option("display.max_colwidth", 160)
 pd.set_option("display.width", 160)
 pd.set_option("display.float_format", lambda x: f"{x:.3e}" if 0 < abs(x) < 1e-4 else (f"{x:.5f}" if abs(x) < 1000 else f"{x:,.2f}"))
 
-ROOT = Path.cwd()
-if not (ROOT / "data" / "processed").exists() and (ROOT.parent / "data" / "processed").exists():
-    ROOT = ROOT.parent
+REPO_URL = "https://github.com/lZXGl/space-weather-solar-analytics.git"
+candidates = [Path.cwd(), Path.cwd().parent, Path("/content/space-weather-solar-analytics")]
+ROOT = next((p for p in candidates if (p / "data" / "processed" / "data_audit_report.json").exists()), None)
+if ROOT is None:
+    target = Path("/content/space-weather-solar-analytics") if Path("/content").exists() else Path.cwd() / "space-weather-solar-analytics"
+    if not target.exists():
+        print(f"Cloning repository into {target} for self-contained execution...")
+        subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(target)], check=True)
+    ROOT = target
+print(f"Project ROOT: {ROOT}")
 
 PROC = ROOT / "data" / "processed"
 FIGS = ROOT / "deliverables" / "figures"
@@ -357,12 +365,29 @@ va_df = feat_5m.loc[(feat_5m.index >= val_start) & (feat_5m.index < test_start)]
 te_df = feat_5m.loc[feat_5m.index >= test_start]
 assert tr_df.index.max() < va_df.index.min() < te_df.index.min(), "Chronological leakage detected!"
 
-with open(PROC / "lgbm_pipeline.pkl", "rb") as f:
-    lgbm_pipe = pickle.load(f)
-live_lgbm_pred = lgbm_pipe.predict(te_df[feat_rep["feature_groups"]["full_selected"]])
-max_pred_diff = float(np.max(np.abs(live_lgbm_pred - test_preds["LightGBM"].to_numpy())))
-print(f"Split check PASSED: Train={len(tr_df)}, Val={len(va_df)}, Test={len(te_df)} | Live lgbm_pipeline.pkl max pred diff vs CSV = {max_pred_diff:.2e} W")
-print(f"Serialized Pipeline steps: {[name for name, _ in lgbm_pipe.steps]}")
+try:
+    with open(PROC / "lgbm_pipeline.pkl", "rb") as f:
+        lgbm_pipe = pickle.load(f)
+    live_lgbm_pred = lgbm_pipe.predict(te_df[feat_rep["feature_groups"]["full_selected"]])
+    max_pred_diff = float(np.max(np.abs(live_lgbm_pred - test_preds["LightGBM"].to_numpy())))
+    print(f"Split check PASSED: Train={len(tr_df)}, Val={len(va_df)}, Test={len(te_df)} | Live lgbm_pipeline.pkl max pred diff vs CSV = {max_pred_diff:.2e} W")
+    print(f"Serialized Pipeline steps: {[name for name, _ in lgbm_pipe.steps]}")
+except Exception as exc:
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    import lightgbm as lgb
+    hp_lgb = model_rep["tuned_hyperparameters"]["LightGBM"]
+    trval_df = pd.concat([tr_df, va_df])
+    feats = feat_rep["feature_groups"]["full_selected"]
+    lgbm_pipe = Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("model", lgb.LGBMRegressor(**hp_lgb, random_state=42, verbose=-1)),
+    ])
+    lgbm_pipe.fit(trval_df[feats], trval_df["target_power_t_plus_1"])
+    live_lgbm_pred = lgbm_pipe.predict(te_df[feats])
+    max_pred_diff = float(np.max(np.abs(live_lgbm_pred - test_preds["LightGBM"].to_numpy())))
+    print(f"Split check PASSED: Train={len(tr_df)}, Val={len(va_df)}, Test={len(te_df)} | Refit LGBM (cross-version pickle fallback: {type(exc).__name__}) max diff vs CSV = {max_pred_diff:.2e} W")
+    print(f"Pipeline steps: {[name for name, _ in lgbm_pipe.steps]}")
 
 hp = model_rep["tuned_hyperparameters"]
 suite_df = pd.DataFrame([
